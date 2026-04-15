@@ -6,7 +6,6 @@ export default function SelectedMeals({
   decreaseQty,
   removeMeal
 }) {
-  // ✅ Safe logic (handles invalid/empty cases)
   const validMeals = meals.filter(
     (m) => typeof m.price === "number" && m.price > 0
   );

@@ -9,28 +9,23 @@ function App() {
   const [selectedMeals, setSelectedMeals] = useState([]);
   const [sortOrder, setSortOrder] = useState("asc");
 
-  // Load from localStorage
   useEffect(() => {
     const saved = localStorage.getItem("meals");
     if (saved) setSelectedMeals(JSON.parse(saved));
   }, []);
 
-  // Save to localStorage
   useEffect(() => {
     localStorage.setItem("meals", JSON.stringify(selectedMeals));
   }, [selectedMeals]);
 
-  // Filter
   const filteredMeals = mealsData.filter((meal) =>
     showAvailableOnly ? meal.isAvailable : true
   );
 
-  // Sort
   const sortedMeals = [...filteredMeals].sort((a, b) =>
     sortOrder === "asc" ? a.price - b.price : b.price - a.price
   );
 
-  // Add / Increase quantity
   const addMeal = (meal) => {
     const exists = selectedMeals.find((m) => m.id === meal.id);
 
@@ -45,7 +40,6 @@ function App() {
     }
   };
 
-  // Increase
   const increaseQty = (id) => {
     setSelectedMeals((prev) =>
       prev.map((m) =>
@@ -54,7 +48,6 @@ function App() {
     );
   };
 
-  // Decrease
   const decreaseQty = (id) => {
     setSelectedMeals((prev) =>
       prev
@@ -65,12 +58,10 @@ function App() {
     );
   };
 
-  // Remove
   const removeMeal = (id) => {
     setSelectedMeals((prev) => prev.filter((m) => m.id !== id));
   };
 
-  // Total
   const total = selectedMeals.reduce(
     (sum, m) => sum + m.price * m.quantity,
     0
@@ -80,7 +71,6 @@ function App() {
     <div className="container">
       <h1 className="title"> Home Chef Meals</h1>
 
-      {/* Controls */}
       <div className="controls">
         <button onClick={() => setShowAvailableOnly(!showAvailableOnly)}>
           {showAvailableOnly ? "Show All Meals" : "Show Available"}
@@ -97,12 +87,10 @@ function App() {
 </button>
       </div>
 
-      {/* Layout */}
       <div className="layout">
-        {/* Meals */}
         <div className="meals">
   {sortedMeals.length === 0 ? (
-    <p className="no-meals">No meals available right now 😔</p>
+    <p className="no-meals">No meals available right now </p>
   ) : (
     sortedMeals.map((meal) => (
       <MealCard
@@ -115,7 +103,6 @@ function App() {
   )}
 </div>
 
-        {/* Cart */}
         <div className="cart">
           <SelectedMeals
             meals={selectedMeals}
