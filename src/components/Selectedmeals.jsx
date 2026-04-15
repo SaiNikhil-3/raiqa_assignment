@@ -44,7 +44,7 @@ export default function SelectedMeals({
                     <span className="tag expensive-tag">
                        Expensive
                     </span>
-                  )}
+                  )}<br></br>
                   {isCheap && (
                     <span className="tag cheap-tag">
                        Cheapest

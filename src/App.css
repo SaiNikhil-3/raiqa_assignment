@@ -274,7 +274,23 @@ color: #888;
 margin-top: 20px;
 font-size: 14px;
 }
+.qty-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
 
+.qty-controls button {
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: linear-gradient(145deg, #c8a97e, #a67c52);
+color: #1a1a1a;
+}
+
+.qty-controls span {
+  min-width: 20px;
+  text-align: center;
+}
 /* RESPONSIVE */
 @media (max-width: 768px) {
 .layout {
